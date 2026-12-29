@@ -600,6 +600,129 @@ Coca-Cola Lata · Guaraná Lata</pre>
   </div>
 </section>
 
+<!-- ===================== Balloon Tracking ===================== -->
+<section class="section case" id="balloon-tracking" data-nav="pedidojson" aria-labelledby="balloon-title">
+  <div class="wrap">
+    <p class="kicker" data-en="Project" data-pt="Projeto">Project</p>
+    <h2 class="section-title" id="balloon-title" data-en="Balloon Tracking — a pan-tilt camera that predicts its target" data-pt="Balloon Tracking — uma câmera pan-tilt que prevê o alvo">Balloon Tracking — a pan-tilt camera that predicts its target</h2>
+    <ul class="meta-line">
+      <li data-en="Personal project" data-pt="Projeto pessoal">Personal project</li>
+      <li data-en="December 2026" data-pt="Dezembro de 2026">December 2026</li>
+      <li>Python, MuJoCo, OpenCV, SciPy, OSQP</li>
+      <li><a href="https://github.com/VictorBarretoAndrade/Balloon_tracking" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+
+    <div class="callout" role="note">
+      <span class="callout-title" data-en="Why it matters for this skill" data-pt="Por que importa para esta competência">Why it matters for this skill</span>
+      <p data-en="It closes the loop from pixels to motors: the camera image arrives 33 ms late, so the system has to estimate where the target is now, not where it was. Five controllers fly the same scenarios, so the comparison is fair." data-pt="Fecha o ciclo dos pixels aos motores: a imagem da câmera chega 33 ms atrasada, então o sistema precisa estimar onde o alvo está agora, e não onde estava. Cinco controladores enfrentam os mesmos voos, para a comparação ser justa.">It closes the loop from pixels to motors: the camera image arrives 33 ms late, so the system has to estimate where the target is now, not where it was. Five controllers fly the same scenarios, so the comparison is fair.</p>
+    </div>
+
+    <figure class="figure">
+      <div class="frame">
+        <video autoplay muted loop playsinline controls preload="metadata" width="1280" height="720"
+               poster="assets/media/balloon-pid-vs-mpc-poster.jpg" aria-describedby="balloon-demo-caption">
+          <source src="assets/media/balloon-pid-vs-mpc.mp4" type="video/mp4">
+          <a href="assets/media/balloon-pid-vs-mpc.mp4" data-en="Balloon Tracking demo video (MP4)" data-pt="Vídeo de demonstração do Balloon Tracking (MP4)">Balloon Tracking demo video (MP4)</a>
+        </video>
+      </div>
+      <figcaption id="balloon-demo-caption" data-en="The same flight with PID (left) and MPC (right). Top: the room. Bottom: what the camera sees; the cross is the center of the image. PID reacts and arrives late, MPC predicts and keeps the balloon on the cross. The counter shows the RMS error over the last second. Simulation (MuJoCo)." data-pt="O mesmo voo com PID (esquerda) e MPC (direita). Em cima: a sala. Embaixo: o que a câmera vê; a cruz é o centro da imagem. O PID reage e chega atrasado, o MPC prevê e mantém o balão na cruz. O contador mostra o erro RMS do último segundo. Simulação (MuJoCo).">The same flight with PID (left) and MPC (right). Top: the room. Bottom: what the camera sees; the cross is the center of the image. PID reacts and arrives late, MPC predicts and keeps the balloon on the cross. The counter shows the RMS error over the last second. Simulation (MuJoCo).</figcaption>
+    </figure>
+
+    <p class="prose" data-en="A camera on two servos follows a red balloon through a 3D room, using only its own image and the servo encoders. The true position of the balloon is used only to measure the error, never by the controller. The balloon’s color and size are known, so a geometric fit replaces a neural network. Everything runs in simulation; no number here comes from real hardware." data-pt="Uma câmera sobre dois servos segue um balão vermelho numa sala 3D, usando só a própria imagem e os encoders dos servos. A posição verdadeira do balão serve apenas para medir o erro, nunca para controlar. A cor e o tamanho do balão são conhecidos, então um ajuste geométrico dispensa rede neural. Tudo roda em simulação; nenhum número aqui vem de hardware real.">A camera on two servos follows a red balloon through a 3D room, using only its own image and the servo encoders. The true position of the balloon is used only to measure the error, never by the controller. The balloon’s color and size are known, so a geometric fit replaces a neural network. Everything runs in simulation; no number here comes from real hardware.</p>
+
+    <p class="context"><span class="badge badge-sim" data-en="Simulation" data-pt="Simulação">Simulation</span> <span data-en="MPC controller, random flight, 5 flights; vision measured on rendered images" data-pt="Controlador MPC, voo aleatório, 5 voos; visão medida em imagens renderizadas">MPC controller, random flight, 5 flights; vision measured on rendered images</span></p>
+    <ul class="kpis">
+      <li class="kpi"><span class="kpi-value" data-en="0.13°" data-pt="0,13°">0.13°</span><span class="kpi-label" data-en="RMS pointing error" data-pt="erro RMS de apontamento">RMS pointing error</span></li>
+      <li class="kpi"><span class="kpi-value">19×</span><span class="kpi-label" data-en="lower error than PID" data-pt="menos erro que o PID">lower error than PID</span></li>
+      <li class="kpi"><span class="kpi-value" data-en="0.16 px" data-pt="0,16 px">0.16 px</span><span class="kpi-label" data-en="sphere-fit error with the balloon partly hidden (centroid: 13.5 px)" data-pt="erro do ajuste de esfera com o balão parcialmente coberto (centroide: 13,5 px)">sphere-fit error with the balloon partly hidden (centroid: 13.5 px)</span></li>
+      <li class="kpi"><span class="kpi-value" data-en="3.8×" data-pt="3,8×">3.8×</span><span class="kpi-label" data-en="faster than real time on a desktop PC" data-pt="mais rápido que o tempo real em um PC de mesa">faster than real time on a desktop PC</span></li>
+      <li class="kpi"><span class="kpi-value">228</span><span class="kpi-label" data-en="automated tests" data-pt="testes automatizados">automated tests</span></li>
+    </ul>
+
+    <h3 class="sub-title" data-en="Pipeline" data-pt="Fluxo">Pipeline</h3>
+    <ol class="flow" aria-label="Balloon Tracking pipeline" data-i18n-attr="aria-label" data-en-aria-label="Balloon Tracking pipeline" data-pt-aria-label="Fluxo do Balloon Tracking">
+      <li><span class="step" aria-hidden="true">1</span><span class="step-title" data-en="Camera" data-pt="Câmera">Camera</span><span class="step-text" data-en="640×480 at 60 Hz, 33 ms late" data-pt="640×480 a 60 Hz, com 33 ms de atraso">640×480 at 60 Hz, 33 ms late</span></li>
+      <li><span class="step" aria-hidden="true">2</span><span class="step-title" data-en="Vision" data-pt="Visão">Vision</span><span class="step-text" data-en="Fits the outline of a sphere and recovers its 3D position" data-pt="Ajusta o contorno de uma esfera e recupera a posição 3D">Fits the outline of a sphere and recovers its 3D position</span></li>
+      <li><span class="step" aria-hidden="true">3</span><span class="step-title" data-en="Kalman filter" data-pt="Filtro de Kalman">Kalman filter</span><span class="step-text" data-en="Undoes the delay and predicts the motion" data-pt="Desfaz o atraso e prevê o movimento">Undoes the delay and predicts the motion</span></li>
+      <li><span class="step" aria-hidden="true">4</span><span class="step-title" data-en="Controller" data-pt="Controlador">Controller</span><span class="step-text" data-en="PID, IBVS, predictive IBVS, LQR or MPC at 240 Hz" data-pt="PID, IBVS, IBVS preditivo, LQR ou MPC a 240 Hz">PID, IBVS, predictive IBVS, LQR or MPC at 240 Hz</span></li>
+      <li><span class="step" aria-hidden="true">5</span><span class="step-title" data-en="Servos" data-pt="Servos">Servos</span><span class="step-text" data-en="Simulated with friction and speed and torque limits" data-pt="Simulados com atrito e limites de velocidade e torque">Simulated with friction and speed and torque limits</span></li>
+    </ol>
+
+    <h3 class="sub-title" id="balloon-results-title" data-en="Results: same flights, five controllers" data-pt="Resultados: mesmos voos, cinco controladores">Results: same flights, five controllers</h3>
+    <p class="context"><span class="badge badge-sim" data-en="Simulation" data-pt="Simulação">Simulation</span> <span data-en="RMS pointing error in degrees, mean of 5 flights per scenario. Lower is better." data-pt="Erro RMS de apontamento em graus, média de 5 voos por cenário. Quanto menor, melhor.">RMS pointing error in degrees, mean of 5 flights per scenario. Lower is better.</span></p>
+    <div class="table-wrap" role="region" aria-labelledby="balloon-caption" tabindex="0">
+      <table class="data data-wide">
+        <caption id="balloon-caption" class="visually-hidden" data-en="Pointing error and compute time per controller" data-pt="Erro de apontamento e tempo de cálculo por controlador">Pointing error and compute time per controller</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-en="Controller" data-pt="Controlador">Controller</th>
+            <th scope="col" class="num group-sep" data-en="Random flight" data-pt="Voo aleatório">Random flight</th>
+            <th scope="col" class="num" data-en="Full circle" data-pt="Volta completa">Full circle</th>
+            <th scope="col" class="num" data-en="Occlusion" data-pt="Oclusão">Occlusion</th>
+            <th scope="col" class="num" data-en="Hard maneuver" data-pt="Manobra forte">Hard maneuver</th>
+            <th scope="col" class="num group-sep" data-en="Compute per step (median)" data-pt="Cálculo por passo (mediana)">Compute per step (median)</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <th scope="row">PID</th>
+              <td class="num group-sep" data-en="2.46°" data-pt="2,46°">2.46°</td><td class="num" data-en="4.41°" data-pt="4,41°">4.41°</td><td class="num" data-en="1.67°" data-pt="1,67°">1.67°</td><td class="num" data-en="7.99°" data-pt="7,99°">7.99°</td>
+              <td class="num group-sep" data-en="0.02 ms" data-pt="0,02 ms">0.02 ms</td>
+            </tr>
+            <tr>
+              <th scope="row">IBVS</th>
+              <td class="num group-sep" data-en="3.92°" data-pt="3,92°">3.92°</td><td class="num" data-en="6.69°" data-pt="6,69°">6.69°</td><td class="num" data-en="2.54°" data-pt="2,54°">2.54°</td><td class="num" data-en="15.11°" data-pt="15,11°">15.11°</td>
+              <td class="num group-sep" data-en="0.04 ms" data-pt="0,04 ms">0.04 ms</td>
+            </tr>
+            <tr>
+              <th scope="row" data-en="Predictive IBVS" data-pt="IBVS preditivo">Predictive IBVS</th>
+              <td class="num group-sep" data-en="0.13°" data-pt="0,13°">0.13°</td><td class="num" data-en="0.08°" data-pt="0,08°">0.08°</td><td class="num" data-en="0.14°" data-pt="0,14°">0.14°</td><td class="num" data-en="1.18°" data-pt="1,18°">1.18°</td>
+              <td class="num group-sep" data-en="0.06 ms" data-pt="0,06 ms">0.06 ms</td>
+            </tr>
+            <tr>
+              <th scope="row">LQR</th>
+              <td class="num group-sep" data-en="0.13°" data-pt="0,13°">0.13°</td><td class="num" data-en="0.09°" data-pt="0,09°">0.09°</td><td class="num" data-en="0.14°" data-pt="0,14°">0.14°</td><td class="num" data-en="1.16°" data-pt="1,16°">1.16°</td>
+              <td class="num group-sep" data-en="0.06 ms" data-pt="0,06 ms">0.06 ms</td>
+            </tr>
+            <tr>
+              <th scope="row">MPC</th>
+              <td class="num group-sep" data-en="0.13°" data-pt="0,13°">0.13°</td><td class="num" data-en="0.11°" data-pt="0,11°">0.11°</td><td class="num" data-en="0.16°" data-pt="0,16°">0.16°</td><td class="num" data-en="0.90°" data-pt="0,90°">0.90°</td>
+              <td class="num group-sep" data-en="0.21 ms" data-pt="0,21 ms">0.21 ms</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note"><a href="https://github.com/VictorBarretoAndrade/Balloon_tracking/blob/main/results/controllers.md" target="_blank" rel="noopener" data-en="All 10 scenarios and every metric" data-pt="Todos os 10 cenários e todas as métricas">All 10 scenarios and every metric</a></p>
+
+    <h3 class="sub-title" data-en="What the numbers say" data-pt="O que os números dizem">What the numbers say</h3>
+    <ul class="bullets">
+      <li data-en="&lt;strong&gt;Prediction matters more than the control law.&lt;/strong&gt; Without latency compensation, the same MPC makes 9.5 times more error in random flight (1.26° against 0.13°)." data-pt="&lt;strong&gt;Prever importa mais que a lei de controle.&lt;/strong&gt; Sem compensar a latência, o mesmo MPC erra 9,5 vezes mais no voo aleatório (1,26° contra 0,13°)."><strong>Prediction matters more than the control law.</strong> Without latency compensation, the same MPC makes 9.5 times more error in random flight (1.26° against 0.13°).</li>
+      <li data-en="&lt;strong&gt;MPC pays off only near the servo limits.&lt;/strong&gt; It wins the hard maneuver; in smooth flight, predictive IBVS matches or beats it with less than a third of the compute." data-pt="&lt;strong&gt;O MPC só compensa perto do limite dos servos.&lt;/strong&gt; Ele vence na manobra forte; em voo suave, o IBVS preditivo empata ou ganha com menos de um terço do cálculo."><strong>MPC pays off only near the servo limits.</strong> It wins the hard maneuver; in smooth flight, predictive IBVS matches or beats it with less than a third of the compute.</li>
+      <li data-en="&lt;strong&gt;Known limits.&lt;/strong&gt; A balloon fully hidden for more than about 0.6 s is lost and searched for again, and gear backlash is not simulated: 0.25° in the reference servo, more than the smooth-flight error." data-pt="&lt;strong&gt;Limites conhecidos.&lt;/strong&gt; Um balão totalmente coberto por mais de cerca de 0,6 s é perdido e procurado de novo, e a folga de engrenagem não é simulada: 0,25° no servo de referência, mais que o erro em voo suave."><strong>Known limits.</strong> A balloon fully hidden for more than about 0.6 s is lost and searched for again, and gear backlash is not simulated: 0.25° in the reference servo, more than the smooth-flight error.</li>
+    </ul>
+
+    <h3 class="sub-title" data-en="Gallery" data-pt="Galeria">Gallery</h3>
+    <ul class="gallery">
+      <li><figure>
+        <a class="thumb" href="assets/img/balloon/five-balloons.jpg" data-gallery="balloon"><img src="assets/img/balloon/five-balloons.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Five balloons in the room: the camera follows only the red one." data-i18n-attr="alt" data-en-alt="Five balloons in the room: the camera follows only the red one." data-pt-alt="Cinco balões na sala: a câmera segue só o vermelho."></a>
+        <figcaption data-en="Five balloons in the room: the camera follows only the red one." data-pt="Cinco balões na sala: a câmera segue só o vermelho.">Five balloons in the room: the camera follows only the red one.</figcaption>
+      </figure></li>
+      <li><figure>
+        <a class="thumb" href="assets/img/balloon/occlusion.jpg" data-gallery="balloon"><img src="assets/img/balloon/occlusion.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A blue balloon hides the target: the filter predicts where it is." data-i18n-attr="alt" data-en-alt="A blue balloon hides the target: the filter predicts where it is." data-pt-alt="Um balão azul cobre o alvo: o filtro prevê onde ele está."></a>
+        <figcaption data-en="A blue balloon hides the target: the filter predicts where it is." data-pt="Um balão azul cobre o alvo: o filtro prevê onde ele está.">A blue balloon hides the target: the filter predicts where it is.</figcaption>
+      </figure></li>
+      <li><figure>
+        <a class="thumb" href="assets/img/balloon/hard-maneuver.jpg" data-gallery="balloon"><img src="assets/img/balloon/hard-maneuver.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Hard maneuver: the balloon turns at the limit of what the servos can follow." data-i18n-attr="alt" data-en-alt="Hard maneuver: the balloon turns at the limit of what the servos can follow." data-pt-alt="Manobra forte: o balão vira no limite do que os servos acompanham."></a>
+        <figcaption data-en="Hard maneuver: the balloon turns at the limit of what the servos can follow." data-pt="Manobra forte: o balão vira no limite do que os servos acompanham.">Hard maneuver: the balloon turns at the limit of what the servos can follow.</figcaption>
+      </figure></li>
+      <li><figure>
+        <a class="thumb" href="assets/img/balloon/search.jpg" data-gallery="balloon"><img src="assets/img/balloon/search.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="The balloon starts behind the camera, which turns to look for it." data-i18n-attr="alt" data-en-alt="The balloon starts behind the camera, which turns to look for it." data-pt-alt="O balão começa atrás da câmera, que gira para procurá-lo."></a>
+        <figcaption data-en="The balloon starts behind the camera, which turns to look for it." data-pt="O balão começa atrás da câmera, que gira para procurá-lo.">The balloon starts behind the camera, which turns to look for it.</figcaption>
+      </figure></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ===================== More projects ===================== -->
 <section class="section" id="more-projects" data-nav="pedidojson" aria-labelledby="more-title">
   <div class="wrap">
