@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/assets/docs/Victor_Barreto_Curriculo_iFood_AI_Engineer.pdf",
+      "destination": "/assets/docs/Victor_Barreto_CV_PT.pdf",
+      "permanent": true
+    }
+  ]
+}
